@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:checkout/payment_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:checkout/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('PaymentData toMap y fromMap funciona correctamente', () {
+    final payment = PaymentData(
+      id: 1,
+      totalPrice: 2280,
+      paymentMethod: 'Credit',
+      cardNumber: '1234 5678 9876 5432',
+      expiryDate: '12/28',
+      cvv: '123',
+      cardHolder: 'Deivid Moran',
+      saveCard: true,
+      promoCode: 'PROMO20-08',
+      updatedAt: DateTime.parse('2026-03-04T18:00:00.000'),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final map = payment.toMap();
+    final restored = PaymentData.fromMap(map);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(restored.id, 1);
+    expect(restored.totalPrice, 2280);
+    expect(restored.paymentMethod, 'Credit');
+    expect(restored.cardHolder, 'Deivid Moran');
+    expect(restored.saveCard, true);
+    expect(restored.promoCode, 'PROMO20-08');
   });
 }
